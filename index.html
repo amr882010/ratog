@@ -49,12 +49,16 @@ button{
     border-radius:10px;
 }
 
-#nextBtn{
+#nextBtn, .option-btn{
     background:#ff2d55;
     color:white;
     padding:15px;
     font-size:20px;
     animation:pulse 2s infinite;
+}
+
+.option-btn{
+    margin-top:10px;
 }
 
 @keyframes pulse{
@@ -168,6 +172,7 @@ button{
 
 <body>
 
+<!-- صفحة الباسورد -->
 <div id="password" class="page">
     <div>
         <h2>🔒 ادخل الباسورد</h2>
@@ -176,13 +181,26 @@ button{
     </div>
 </div>
 
+<!-- صفحة بحبك -->
 <div id="love" class="page">
     <div>
         <h2>❤️ بحبك ❤️</h2>
-        <button onclick="goTo('music')">التالي</button>
+        <button onclick="goTo('loveQuestion')">التالي</button>
     </div>
 </div>
 
+<!-- الصفحة الجديدة: السؤال عن أكتر حاجة بتحبها -->
+<div id="loveQuestion" class="page message-page">
+    <div class="message-card">
+        <div class="message-text">
+            عارفه ايه أكتر حاجة بحبها فيكي؟ 💖
+        </div>
+        <button class="option-btn" onclick="showLoveMessage()">شكلك</button>
+        <button class="option-btn" onclick="showLoveMessage()">شخصيتك</button>
+    </div>
+</div>
+
+<!-- صفحة الموسيقى -->
 <div id="music" class="page">
     <div>
         <h2>🎵 اختار أغنية</h2>
@@ -221,6 +239,7 @@ button{
     </div>
 </div>
 
+<!-- الصفحة الأخيرة: رسالة طويلة -->
 <div id="next" class="page message-page">
     <div class="message-card">
         <div id="typedText" class="message-text"></div>
@@ -229,7 +248,7 @@ button{
 </div>
 
 <script>
-let correctPass = "772010"; // الباسورد الجديد
+let correctPass = "772010"; // الباسورد
 let heartsStarted = false;
 
 function show(id){
@@ -313,8 +332,19 @@ function typeWriter(){
     }
 }
 
+/* وظيفة ظهور رسالة الحب للصفحة الجديدة */
+function showLoveMessage(){
+    const card = document.querySelector("#loveQuestion .message-card");
+    card.innerHTML = `<div class="message-text">
+أصلًا أنا بحب كل حاجة فيكي ❤️
+شكلك، شخصيتك، ضحكتك، كل تفاصيلك الصغيرة بتخلي قلبي يدق أسرع 😍
+مفيش حاجة واحدة بس، كل حاجة فيكي جميلة بالنسبة لي 💕
+</div>
+<button class="option-btn" onclick="goTo('music')">التالي</button>`;
+}
+
 show("password");
 </script>
 
 </body>
-</html>ss
+</html>
